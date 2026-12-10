@@ -44,7 +44,8 @@ material for the video.
 
 ## Test 3 - Before vs after (prompt v1 → v2 → v2.1)
 
-1. Go to the **Test suite** tab, set the sidebar prompt to **v1**, click **Run test suite**.
+1. Set the sidebar prompt to **v1** and open the **How it works** tab: the flowchart, the prompt and the
+   changelog all switch to that version. Then go to **Test suite** and click **Run test suite**.
 2. Switch to **v2** and run it again (free: those answers are saved from your first run).
 3. Switch to **v2.1** and run it again (new API calls, because the rule wording changed).
 4. Compare: overall verdicts correct, **QA action correct (x/7)**, missed violations, false alarms,

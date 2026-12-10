@@ -57,7 +57,9 @@ No API key? Choose **Cache only** in the app sidebar (or `--cache-only`) to repl
 ## Docs
 
 - [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) - step-by-step tests of the app, and the video order
-- [`docs/flowchart.html`](docs/flowchart.html) - what happens to one call (open in a browser)
+- In the app, the **How it works** tab shows the flowchart, the prompt and the changelog for whichever
+  prompt version is picked in the sidebar (v1, v2 or v2.1)
+- [`docs/flowchart.html`](docs/flowchart.html) - the same flowchart as a standalone page
 - [`docs/PROMPT_CHANGELOG.md`](docs/PROMPT_CHANGELOG.md) - v1 → v2 → v2.1: what changed, why, and what the tests showed
 - [`docs/sample_emails/client_escalation_call_08.eml`](docs/sample_emails/client_escalation_call_08.eml) - the client complaint behind the call 08 test
 

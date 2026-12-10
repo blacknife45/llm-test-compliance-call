@@ -17,6 +17,7 @@ from checker.qa_actions import live_action, sort_key
 from checker.report import QA_COLOR, STATUS_COLOR, agent_performance, call_qa, status_of, to_docx, to_xlsx
 from checker.rules import load_rulebook
 from checker.scoring import load_expected
+from checker.versions import changelog_upto, flowchart_dot
 
 ROOT = Path(__file__).resolve().parent
 CALLS = ROOT / "data" / "calls"
@@ -52,7 +53,7 @@ st.title("📞 Collection Call Compliance Checker")
 st.caption("Drop in call transcripts. Each call is checked against debt-collection law (FDCPA / Reg F) and the "
            "client's protocol, and you get an Excel and Word report with every finding and its evidence.")
 
-tab_check, tab_suite, tab_rules = st.tabs(["Check calls", "Test suite", "Rulebook"])
+tab_check, tab_suite, tab_how, tab_rules = st.tabs(["Check calls", "Test suite", "How it works", "Rulebook"])
 
 
 # ---------------------------------------------------------------- helpers
@@ -241,7 +242,36 @@ with tab_suite:
             st.dataframe(todo_df.style.map(qa_style, subset=["QA Action"]), width="stretch", hide_index=True,
                          column_config={"QA Note": st.column_config.TextColumn(width="large")})
 
-# ---------------------------------------------------------------- tab 3: rulebook
+# ---------------------------------------------------------------- tab 3: how it works
+with tab_how:
+    st.write(f"Showing prompt **{prompt_version}** (change it in the sidebar).")
+    left, right = st.columns([3, 2])
+    with left:
+        with st.expander(f"Flowchart - prompt {prompt_version}", expanded=True):
+            st.graphviz_chart(flowchart_dot(prompt_version), width="stretch")
+            if prompt_version != "v1":
+                st.caption("Purple = done by the LLM · Green = done by plain code (exact and repeatable) · "
+                           "Coloured boxes at the bottom = QA Action")
+        with st.expander(f"Prompt used in {prompt_version}"):
+            if prompt_version == "v1":
+                st.code((ROOT / "prompts" / "v1_naive.txt").read_text(encoding="utf-8"), language=None)
+            else:
+                sys_file = "v2_system.txt" if prompt_version == "v2" else "v2_1_system.txt"
+                st.markdown("**System prompt**")
+                st.code((ROOT / "prompts" / sys_file).read_text(encoding="utf-8"), language=None)
+                st.markdown("**User prompt template** (call facts, the 17 rules from the rulebook, then the transcript)")
+                st.code((ROOT / "prompts" / "v2_user.txt").read_text(encoding="utf-8"), language=None)
+    with right:
+        with st.expander(f"Changelog up to {prompt_version}", expanded=True):
+            for ver, entry in changelog_upto(prompt_version):
+                st.markdown(f"#### {ver} - {entry['title']}")
+                if entry["changes"]:
+                    st.markdown("\n".join(f"- {c}" for c in entry["changes"]))
+                else:
+                    st.markdown("_No changes yet: this is the starting point._")
+                st.caption(f"Test results: {entry['results']}")
+
+# ---------------------------------------------------------------- tab 4: rulebook
 with tab_rules:
     rb = load_rulebook()
     st.write(f"Client protocol loaded: **{rb.client_name}**")

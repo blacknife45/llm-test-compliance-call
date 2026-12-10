@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+# results/cache/ is kept on purpose: it holds saved model answers for the fictional
+# sample calls, so reviewers can replay the demo with "Cache only" and no API key.

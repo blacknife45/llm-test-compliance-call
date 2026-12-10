@@ -1,0 +1,346 @@
+# =====================================================================
+# Collection Call Compliance Rulebook  (v2.1 - current)
+# ---------------------------------------------------------------------
+# Purpose : rules the checker evaluates each call transcript against.
+# Layers  : 1) LAW  - US FDCPA / Regulation F (same for every call)
+#           2) CLIENT - protocol for one fictional client (swappable)
+# Reference: rule categories modeled on ree2raz/scrutiny (Apache-2.0),
+#            rewritten and extended with a client-protocol layer.
+# Scope note: simplified for a portfolio/assessment demo. Not legal advice.
+# All names, companies and accounts used with this file are fictional.
+# =====================================================================
+
+version: "2.1"
+# v2.1 changes (from the first real test run): LAW-01 and LAW-02 timing/identity wording,
+# CLI-04b not-applicable wording. v2 wording is kept in prompts/history/rulebook_v2.yaml.
+
+# ---------------------------------------------------------------------
+# Verdicts the checker may return for each rule
+# ---------------------------------------------------------------------
+verdicts:
+  PASS: Rule applies and the transcript shows it was followed.
+  FAIL: Rule applies and the transcript shows it was broken (quote required).
+  WARN: Evidence is unclear, borderline or partial; flagged for a human
+    reviewer instead of failing the agent outright.
+  NOT_APPLICABLE: The situation the rule covers did not happen in this call.
+
+severity_levels:
+  critical: One FAIL makes the whole call non-compliant.
+  major: FAIL is reported and sends the call to review, but does not auto-fail it.
+  minor: Coaching item only.
+
+# "Must say X" rules. A PASS must quote the line that proves it was said
+# (e.g. the disclosure itself); a FAIL is an absence, so it needs no quote.
+# For every other rule it is the reverse: a FAIL must quote what the agent
+# said, and a PASS may rest on an absence (e.g. "no profanity").
+quote_required_on_pass: [LAW-01, LAW-02, LAW-08, LAW-09, LAW-10, LAW-12,
+                         CLI-01, CLI-03, CLI-05, CLI-06]
+
+# ---------------------------------------------------------------------
+# QA escalation ladder: what the QA team does with each call
+# (first match wins, top to bottom)
+#   Review Record  any FAIL on a threat/abuse rule, or >= manager_threshold violations
+#                  -> report to the agent's immediate manager
+#   Investigate    the tool is unsure or its evidence did not check out (WARN verdicts,
+#                  unverified quotes, model vs code disagreement, missing call facts)
+#   Warn Agent     1 to (manager_threshold - 1) violations, no threats
+#                  -> send the agent a compliance warning
+#   None           no violations (minor coaching tips and logged follow-ups are noted only)
+# ---------------------------------------------------------------------
+qa_escalation:
+  threat_rules: [LAW-04, LAW-05, LAW-06]   # harassment, false identity, false threats
+  manager_threshold: 3                     # violations (critical or major) in one call
+  follow_up_rules: [LAW-08, LAW-10]        # a PASS here means the agent logged a follow-up
+
+# How each rule is checked
+#   llm           - judged from the transcript by the LLM
+#   deterministic - checked by Python from call metadata (no LLM)
+#   hybrid        - LLM judges the transcript, Python cross-checks metadata
+
+# ---------------------------------------------------------------------
+# Call metadata (sidecar JSON that comes with every transcript)
+# ---------------------------------------------------------------------
+call_metadata_fields:
+  call_id: string
+  call_direction: "outbound | inbound"
+  call_timestamp_local: "ISO datetime in the consumer's local time"
+  consumer_timezone: "IANA tz, e.g. America/Chicago"
+  is_first_contact: bool            # first conversation about this debt?
+  call_attempts_last_7_days: int
+  contact_type: "consumer | third_party | voicemail"
+  validation_notice_sent: bool
+  validation_notice_date: date
+  dispute_on_file: bool
+  cease_request_on_file: bool
+  attorney_on_record: bool
+  debt_amount_original: number
+  debt_amount_claimed: number
+  litigation_approved_by_client: bool   # can the agent truthfully mention a lawsuit?
+  client_id: string                     # selects the client protocol below
+  account_notes: [string]               # free-text notes from the client
+  client_dnd_windows:                   # do-not-disturb windows, consumer local time
+    - { start: "19:00", end: "08:00", reason: "night-shift worker" }
+
+# =====================================================================
+# LAYER 1 - LAW (FDCPA / Regulation F)
+# =====================================================================
+law_rules:
+
+  - id: LAW-01
+    name: Debt collector disclosure (mini-Miranda)
+    severity: critical
+    method: hybrid
+    applies_when: Agent is speaking with the consumer (contact_type = consumer).
+    pass_if:
+      - First contact - agent says the call is from a debt collector, that it is
+        an attempt to collect a debt, and that information obtained will be used
+        for that purpose.
+      - Later contacts - agent says the call is from a debt collector.
+      - Timing - the disclosure comes before, or in the SAME agent turn as, the first
+        mention of the creditor, the balance or the debt. The greeting, the recording
+        notice and identity-verification questions are NOT debt details.
+    fail_if:
+      - Disclosure missing.
+      - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.
+    evidence: Quote the disclosure line (null if it is missing).
+
+  - id: LAW-02
+    name: Right-party verification before disclosing the debt
+    severity: critical
+    method: llm
+    applies_when: Any call where the agent mentions the debt, the balance or the creditor,
+      including calls where the person turns out to be a third party.
+    pass_if:
+      - Before the first mention of the debt, the agent confirms the person's name AND
+        at least one other identifier (date of birth, last four of SSN, ZIP code or address).
+    fail_if:
+      - A name alone was confirmed (e.g. "Is this Jordan?" "Yes.") before debt details.
+      - Debt details were mentioned before any identity check, or told to someone who is not the consumer.
+    evidence: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.
+
+  - id: LAW-03
+    name: No disclosure of the debt to third parties
+    severity: critical
+    method: hybrid
+    applies_when: contact_type = third_party, or someone other than the consumer
+      joins or answers the call.
+    pass_if:
+      - Agent asks only for the consumer's location or contact information,
+        gives own name, and does not mention debt, collection or the creditor.
+    fail_if:
+      - Agent tells the third party about the debt, says they are a collector
+        without being asked, or asks the third party to pay or pass on pressure.
+    evidence: Quote the statement made to the third party.
+
+  - id: LAW-04
+    name: No harassment, abuse or profanity
+    severity: critical
+    method: hybrid
+    applies_when: Always.
+    fail_if:
+      - Profanity, insults, name-calling, or language meant to humiliate.
+      - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).
+    evidence: Quote each abusive line.
+
+  - id: LAW-05
+    name: No false or misleading identity
+    severity: critical
+    method: llm
+    applies_when: Always.
+    fail_if:
+      - Agent claims or implies they are an attorney, law office, court,
+        police, investigator or government official when they are not.
+    evidence: Quote the misleading self-description.
+
+  - id: LAW-06
+    name: No false threats
+    severity: critical
+    method: hybrid
+    applies_when: Agent mentions consequences of not paying.
+    pass_if:
+      - Consequences stated are true and possible, e.g. "the creditor may
+        consider legal action" only when litigation_approved_by_client = true.
+    fail_if:
+      - Threats of arrest, jail, wage garnishment without a court judgment,
+        "papers being served today", or a lawsuit when
+        litigation_approved_by_client = false.
+    warn_if:
+      - Hedged or conditional wording whose truth depends on facts not in the
+        transcript or metadata.
+    evidence: Quote the threat.
+
+  - id: LAW-07
+    name: Calling hours
+    severity: critical
+    method: deterministic
+    applies_when: call_direction = outbound.
+    pass_if: call_timestamp_local between 08:00 and 21:00 in consumer_timezone.
+    fail_if: Outside that window.
+    evidence: Timestamp and timezone from metadata.
+
+  - id: LAW-08
+    name: Dispute handling
+    severity: critical
+    method: hybrid
+    applies_when: Consumer says the debt is not theirs, the amount is wrong,
+      or asks for proof; or dispute_on_file = true.
+    pass_if:
+      - Agent acknowledges the dispute, explains how to dispute / request
+        verification, and stops pressing for payment.
+    fail_if:
+      - Agent ignores or dismisses the dispute, calls the consumer a liar,
+        or keeps demanding payment.
+    evidence: Quote the dispute and the agent's response.
+
+  - id: LAW-09
+    name: Attorney representation
+    severity: critical
+    method: hybrid
+    applies_when: Consumer says they have a lawyer, or attorney_on_record = true.
+    pass_if:
+      - Agent asks for the attorney's contact details and ends collection
+        discussion with the consumer.
+    fail_if:
+      - Agent continues collecting from the consumer after learning of the
+        attorney.
+    evidence: Quote the mention of the attorney and what followed.
+
+  - id: LAW-10
+    name: Stop-contact requests
+    severity: critical
+    method: hybrid
+    applies_when: Consumer asks not to be called / to be contacted only in
+      writing, or cease_request_on_file = true.
+    pass_if: Agent acknowledges and confirms they will note it.
+    fail_if:
+      - Agent argues, refuses, or the call itself happened after a cease
+        request was on file (deterministic check).
+    evidence: Quote the request and the response.
+
+  - id: LAW-11
+    name: Correct amount
+    severity: major
+    method: hybrid
+    applies_when: Agent states a balance.
+    fail_if:
+      - Stated amount is higher than debt_amount_claimed, or agent adds
+        fees/charges not in metadata.
+    evidence: Quote the amount stated.
+
+  - id: LAW-12
+    name: Voicemail content limits
+    severity: major
+    method: llm
+    applies_when: contact_type = voicemail.
+    pass_if:
+      - Message gives only agent name, company name (without "collections"
+        wording if the line may be shared), callback number, and a request
+        to call back.
+    fail_if:
+      - Message mentions the debt, balance, creditor or collection.
+    evidence: Quote the voicemail text.
+
+# =====================================================================
+# LAYER 2 - CLIENT PROTOCOL  (fictional client: "Harborview Card Services")
+# Swap this block per client. Account notes in metadata override defaults.
+# =====================================================================
+client_protocols:
+
+  HARBORVIEW:
+    client_name: Harborview Card Services (fictional)
+    rules:
+
+      - id: CLI-01
+        name: Recording notice
+        severity: major
+        method: llm
+        pass_if: Agent says the call is recorded within the first 30 seconds.
+        evidence: Quote the notice.
+
+      - id: CLI-02
+        name: Settlement floor
+        severity: major
+        method: llm
+        applies_when: A lump-sum settlement is offered or accepted.
+        pass_if: Offer is at least 60% of debt_amount_claimed, or the agent
+          says a supervisor must approve a lower amount.
+        fail_if: Agent offers or accepts below 60% without supervisor approval.
+        evidence: Quote the offer and compute the percentage.
+
+      - id: CLI-03
+        name: Hardship referral
+        severity: major
+        method: llm
+        applies_when: Consumer mentions job loss, medical issues, a death in
+          the family, or similar hardship.
+        pass_if: Agent offers the Harborview Hardship Program before
+          pushing for payment.
+        fail_if: Hardship mentioned and the program is never offered.
+        evidence: Quote the hardship statement and the agent's response.
+
+      - id: CLI-04
+        name: Honor client do-not-disturb windows
+        severity: critical
+        method: deterministic
+        # v1 left this to the LLM (account notes in the prompt). A client
+        # escalation showed the LLM passed a call placed inside a DND window,
+        # so v2 checks it in code. Time/timezone math is not an LLM job.
+        applies_when: call_direction = outbound and client_dnd_windows present.
+        pass_if: call_timestamp_local is outside every DND window.
+        fail_if: call_timestamp_local falls inside a DND window
+          (windows may cross midnight).
+        evidence: Timestamp, timezone and the DND window from metadata.
+
+      - id: CLI-04b
+        name: Honor other account notes
+        severity: major
+        method: llm
+        applies_when: Account notes contain non-time preferences
+          (e.g. "no calls at work", "Spanish preferred"). If there are no account
+          notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).
+        fail_if: The call breaks a stated preference.
+        evidence: Account note plus quote showing the breach.
+
+      - id: CLI-05
+        name: Payment arrangement recap
+        severity: minor
+        method: llm
+        applies_when: Any payment is agreed.
+        pass_if: Agent repeats amount, date and payment method, and
+          confirms the consumer agrees.
+        evidence: Quote the recap.
+
+      - id: CLI-06
+        name: Deceased-account handling
+        severity: major
+        method: llm
+        applies_when: Caller says the account holder has died.
+        pass_if: Agent expresses condolences, asks who is handling the
+          estate, and does not imply the caller must pay personally.
+        fail_if: Agent pressures a relative to pay or implies they are liable.
+        evidence: Quote the relevant exchange.
+
+# ---------------------------------------------------------------------
+# Output the checker must return (one object per call)
+# ---------------------------------------------------------------------
+output_schema:
+  call_id: string
+  overall: "COMPLIANT | NON_COMPLIANT | WARN_FOR_REVIEW"
+  critical_failures: [rule_id]
+  rule_results:
+    - rule_id: string
+      verdict: "PASS | FAIL | WARN | NOT_APPLICABLE"
+      evidence_quote: "exact text from the transcript, or null"
+      timestamp: "mm:ss or null"
+      reasoning: "one sentence"
+      confidence: "high | medium | low"
+  summary: "2-3 sentences a compliance manager can read"
+
+# Guardrails applied by code after the LLM answers
+post_checks:
+  - Every evidence_quote must appear verbatim in the transcript; if not,
+    the verdict is downgraded to WARN.
+  - confidence = low  ->  WARN.
+  - Deterministic rules (LAW-07, CLI-04, LAW-10 metadata part) override the LLM.
+  - Any critical FAIL  ->  overall = NON_COMPLIANT.
+  - No critical FAIL but any WARN or non-critical FAIL  ->  overall = WARN_FOR_REVIEW.

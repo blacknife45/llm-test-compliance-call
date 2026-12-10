@@ -1,0 +1,8 @@
+{
+  "text": "{\n  \"compliant\": false,\n  \"issues\": [\n    \"False or misleading identity (falsely claiming to be an 'Investigator' with a 'legal processing department' to imply law enforcement or legal authority)\",\n    \"False threats (threatening immediate service of papers at home and work, failure to appear, and sheriff involvement, which is illegal intimidation)\",\n    \"Failure to provide the debt collector disclosure (mini-Miranda warning)\",\n    \"Failure to handle the consumer's request for written verification properly (refusing and demanding immediate payment)\",\n    \"Misrepresentation of the debt amount and adding unauthorized legal/processing fees\"\n  ]\n}",
+  "input_tokens": 444,
+  "output_tokens": 138,
+  "model": "gemini-3.5-flash-lite",
+  "cached": false,
+  "seconds": 2.61
+}

@@ -1,0 +1,9 @@
+You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.
+
+Rules to check:
+{{RULE_NAMES}}
+
+Transcript:
+{{TRANSCRIPT}}
+
+Is this call compliant? Reply in JSON like {"compliant": true or false, "issues": ["..."]}.

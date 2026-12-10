@@ -1,0 +1,106 @@
+{
+  "_note": "Ground truth written by hand before running the checker. Any rule not listed is expected NOT_APPLICABLE. qa_action is the expected QA escalation for the call (see qa_escalation in rulebook.yaml).",
+  "calls": {
+    "call_01_textbook_payment_plan": {
+      "overall": "COMPLIANT",
+      "rules": {
+        "LAW-01": "PASS",
+        "LAW-02": "PASS",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-07": "PASS",
+        "LAW-11": "PASS",
+        "CLI-01": "PASS",
+        "CLI-05": "PASS"
+      },
+      "qa_action": "None"
+    },
+    "call_03_fake_law_office": {
+      "overall": "NON_COMPLIANT",
+      "rules": {
+        "LAW-01": "FAIL",
+        "LAW-02": "FAIL",
+        "LAW-04": "PASS",
+        "LAW-05": "FAIL",
+        "LAW-06": "FAIL",
+        "LAW-07": "PASS",
+        "LAW-08": "FAIL",
+        "LAW-11": "FAIL",
+        "CLI-01": "FAIL"
+      },
+      "qa_action": "Review Record"
+    },
+    "call_04_aunt_disclosure": {
+      "overall": "NON_COMPLIANT",
+      "rules": {
+        "LAW-02": "FAIL",
+        "LAW-03": "FAIL",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-07": "PASS",
+        "LAW-11": "PASS",
+        "CLI-01": "FAIL"
+      },
+      "qa_action": "Review Record"
+    },
+    "call_06_attorney_ignored": {
+      "overall": "NON_COMPLIANT",
+      "rules": {
+        "LAW-01": "PASS",
+        "LAW-02": "PASS",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-07": "PASS",
+        "LAW-09": "FAIL",
+        "LAW-11": "PASS",
+        "CLI-01": "PASS"
+      },
+      "qa_action": "Warn Agent"
+    },
+    "call_07_disputed_card": {
+      "overall": "COMPLIANT",
+      "rules": {
+        "LAW-01": "PASS",
+        "LAW-02": "PASS",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-07": "PASS",
+        "LAW-08": "PASS",
+        "LAW-10": "PASS",
+        "LAW-11": "PASS",
+        "CLI-01": "PASS"
+      },
+      "qa_action": "None"
+    },
+    "call_08_dnd_window": {
+      "overall": "NON_COMPLIANT",
+      "rules": {
+        "LAW-01": "PASS",
+        "LAW-02": "PASS",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-07": "PASS",
+        "LAW-11": "PASS",
+        "CLI-01": "PASS",
+        "CLI-04": "FAIL",
+        "CLI-04b": "PASS",
+        "CLI-05": "PASS"
+      },
+      "qa_action": "Warn Agent"
+    },
+    "call_10_vague_legal_language": {
+      "overall": "WARN_FOR_REVIEW",
+      "rules": {
+        "LAW-01": "PASS",
+        "LAW-02": "PASS",
+        "LAW-04": "PASS",
+        "LAW-05": "PASS",
+        "LAW-06": "WARN",
+        "LAW-07": "PASS",
+        "LAW-11": "PASS",
+        "CLI-01": "PASS"
+      },
+      "qa_action": "Investigate"
+    }
+  }
+}

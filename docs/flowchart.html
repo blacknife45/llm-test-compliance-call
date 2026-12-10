@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call Compliance Checker - How it works</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; padding: 32px 40px; background: #fafafa; color: #1f2937; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  p.sub { margin: 0 0 24px; color: #6b7280; }
+  .wrap { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; color: #374151; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--c); border: 1px solid #9ca3af; }
+</style>
+</head>
+<body>
+<h1>Collection Call Compliance Checker</h1>
+<p class="sub">What happens to one call, from transcript to report (prompt v2.1). All data in this project is fictional.</p>
+<div class="wrap">
+<pre class="mermaid">
+flowchart TD
+    A["Call recording<br/>turned into a transcript (.vtt / .docx / .txt)"] --> B["INBOX<br/>upload in the app · .zip · shared folder on a schedule"]
+    B --> C{"Matching .json<br/>call facts?"}
+    C -- yes --> D["Load call facts<br/>time, timezone, client DND windows,<br/>attorney / dispute / stop flags, correct balance"]
+    C -- no --> D2["Use default facts<br/>and flag it for QA"]
+    D --> E
+    D2 --> E
+    E["1 · EXTRACT<br/>split into speaker turns with timestamps"] --> F["2 · PROTECT<br/>mask phone, account numbers,<br/>dates of birth, SSN / ZIP answers"]
+    F --> G["3 · ANALYZE (LLM)<br/>Gemini checks 17 transcript rules<br/>prompt v2.1 · temperature 0 · JSON only"]
+    F --> H["CODE CHECKS (no LLM)<br/>calling hours 8am-9pm<br/>client do-not-disturb windows<br/>stop / attorney already on file"]
+    G --> I["4 · VERIFY<br/>every quote must exist in the transcript<br/>missing proof or low confidence → WARN"]
+    I --> J["MERGE<br/>code overrides the LLM on time and account-fact rules"]
+    H --> J
+    J --> S["5 · STATUS<br/>critical FAIL → FAIL · any WARN or minor FAIL → NEEDS REVIEW · else PASS"]
+    S --> Q1{"Threat / abuse / false identity<br/>or 3+ violations?"}
+    Q1 -- yes --> R1["🟥 REVIEW RECORD<br/>report to the agent's immediate manager"]
+    Q1 -- no --> Q2{"Tool unsure?<br/>WARN, unverified quote,<br/>model ≠ code, no call facts"}
+    Q2 -- yes --> R2["🟦 INVESTIGATE<br/>check facts / rulebook / prompt / code"]
+    Q2 -- no --> Q3{"1-2 violations?"}
+    Q3 -- yes --> R3["🟨 WARN AGENT<br/>send a compliance warning"]
+    Q3 -- no --> R4["⬜ NONE<br/>follow-ups and coaching tips noted"]
+    R1 --> P["6 · REPORT<br/>Excel + Word: status and QA action per call,<br/>agent performance, every finding with quote and timestamp"]
+    R2 --> P
+    R3 --> P
+    R4 --> P
+
+    classDef llm fill:#e0e7ff,stroke:#4f46e5,color:#1e1b4b;
+    classDef code fill:#dcfce7,stroke:#16a34a,color:#052e16;
+    classDef io fill:#f3f4f6,stroke:#6b7280,color:#111827;
+    classDef review fill:#fbd5c5,stroke:#c2410c,color:#431407;
+    classDef invest fill:#dbeafe,stroke:#2563eb,color:#172554;
+    classDef warn fill:#fef3c7,stroke:#d97706,color:#78350f;
+    classDef none fill:#ffffff,stroke:#9ca3af,color:#111827;
+    class G llm;
+    class E,F,H,I,J,S,Q1,Q2,Q3 code;
+    class A,B,C,D,D2,P io;
+    class R1 review;
+    class R2 invest;
+    class R3 warn;
+    class R4 none;
+</pre>
+<div class="legend">
+  <span style="--c:#e0e7ff">Done by the LLM</span>
+  <span style="--c:#dcfce7">Done by plain code (exact, repeatable)</span>
+  <span style="--c:#f3f4f6">Input / output</span>
+  <span style="--c:#fbd5c5">Report to manager</span>
+  <span style="--c:#dbeafe">Check the tool</span>
+  <span style="--c:#fef3c7">Warn the agent</span>
+</div>
+</div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", flowchart: { curve: "basis", padding: 12 } });
+</script>
+</body>
+</html>

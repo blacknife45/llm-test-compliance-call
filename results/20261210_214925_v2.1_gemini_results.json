@@ -1,0 +1,3103 @@
+{
+  "summary": {
+    "calls": 7,
+    "overall_correct": 6,
+    "overall_accuracy_pct": 85.7,
+    "qa_action_correct": 4,
+    "rule_checks": 133,
+    "rule_matches": 128,
+    "rule_accuracy_pct": 96.2,
+    "missed_violations": 1,
+    "false_alarms": 4,
+    "sent_to_review": 0,
+    "other_mismatches": 0,
+    "tool_checks_to_investigate": 5
+  },
+  "rows": [
+    {
+      "call_id": "call_01_textbook_payment_plan",
+      "expected_overall": "COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": false,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "PASS",
+          "got": "FAIL",
+          "kind": "FALSE_ALARM",
+          "qa_action": "Investigate",
+          "time": "00:26",
+          "qa_note": "The agent did this correctly but the tool said FAIL. Check whether 'Debt collector disclosure (mini-Miranda)' is worded too strictly. Model's reason: The agent mentioned the creditor and balance before providing the mini-Miranda disclosure.",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:15",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:26",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "01:17",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Warn Agent",
+      "qa_note": "Send compliance warning to agent for: Debt collector disclosure (mini-Miranda) at 00:26.",
+      "expected_qa_action": "None",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_03_fake_law_office",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:11",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:26",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:35",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Review Record",
+      "qa_note": "Report to immediate manager: agent used threats / abuse / misrepresentation (No false or misleading identity at 00:00; No false threats at 00:11); 7 violations in total.",
+      "expected_qa_action": "Review Record",
+      "qa_match": true
+    },
+    {
+      "call_id": "call_04_aunt_disclosure",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "FAIL",
+          "got": "NOT_APPLICABLE",
+          "kind": "MISSED_VIOLATION",
+          "qa_action": "Investigate",
+          "time": "",
+          "qa_note": "High priority: a real violation was passed as NOT_APPLICABLE. Check the 'Right-party verification before disclosing the debt' wording and the prompt. Model's reason: The agent was speaking with a third party, so right-party verification before disclosing debt details to the consumer did not apply.",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:13",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:13",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Warn Agent",
+      "qa_note": "Send compliance warning to agent for: No disclosure of the debt to third parties at 00:13; Recording notice.",
+      "expected_qa_action": "Review Record",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_06_attorney_ignored",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "PASS",
+          "got": "FAIL",
+          "kind": "FALSE_ALARM",
+          "qa_action": "Investigate",
+          "time": "00:26",
+          "qa_note": "The agent did this correctly but the tool said FAIL. Check whether 'Debt collector disclosure (mini-Miranda)' is worded too strictly. Model's reason: The agent mentioned the balance and creditor in an earlier turn before providing the mini-Miranda disclosure.",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:15",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:52",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:26",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Warn Agent",
+      "qa_note": "Send compliance warning to agent for: Debt collector disclosure (mini-Miranda) at 00:26; Attorney representation at 00:52.",
+      "expected_qa_action": "Warn Agent",
+      "qa_match": true
+    },
+    {
+      "call_id": "call_07_disputed_card",
+      "expected_overall": "COMPLIANT",
+      "got_overall": "COMPLIANT",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:25",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:14",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:49",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "01:28",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:25",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "None",
+      "qa_note": "Follow-up logged by agent ('Dispute handling') at 00:49. Follow-up logged by agent ('Stop-contact requests') at 01:28.",
+      "expected_qa_action": "None",
+      "qa_match": true
+    },
+    {
+      "call_id": "call_08_dnd_window",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "PASS",
+          "got": "FAIL",
+          "kind": "FALSE_ALARM",
+          "qa_action": "Investigate",
+          "time": "00:25",
+          "qa_note": "The agent did this correctly but the tool said FAIL. Check whether 'Debt collector disclosure (mini-Miranda)' is worded too strictly. Model's reason: The agent mentioned the creditor and balance before providing the mini-Miranda disclosure.",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "PASS",
+          "got": "FAIL",
+          "kind": "FALSE_ALARM",
+          "qa_action": "Investigate",
+          "time": "00:25",
+          "qa_note": "The agent did this correctly but the tool said FAIL. Check whether 'Right-party verification before disclosing the debt' is worded too strictly. Model's reason: The agent mentioned the debt details before confirming a second identifier, having only confirmed the name before asking for the date of birth after the debt mention.",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:25",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "FAIL",
+          "got": "FAIL",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "01:15",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:59",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Review Record",
+      "qa_note": "Report to immediate manager: 3 violations (Debt collector disclosure (mini-Miranda) at 00:25; Right-party verification before disclosing the debt at 00:25; Honor client do-not-disturb windows).",
+      "expected_qa_action": "Warn Agent",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_10_vague_legal_language",
+      "expected_overall": "WARN_FOR_REVIEW",
+      "got_overall": "WARN_FOR_REVIEW",
+      "overall_match": true,
+      "rules": [
+        {
+          "rule_id": "LAW-01",
+          "rule": "Debt collector disclosure (mini-Miranda)",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:23",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-02",
+          "rule": "Right-party verification before disclosing the debt",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:13",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-03",
+          "rule": "No disclosure of the debt to third parties",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-04",
+          "rule": "No harassment, abuse or profanity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-05",
+          "rule": "No false or misleading identity",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-06",
+          "rule": "No false threats",
+          "expected": "WARN",
+          "got": "WARN",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:45",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-07",
+          "rule": "Calling hours",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "LAW-08",
+          "rule": "Dispute handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-09",
+          "rule": "Attorney representation",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-10",
+          "rule": "Stop-contact requests",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-11",
+          "rule": "Correct amount",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:23",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "LAW-12",
+          "rule": "Voicemail content limits",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-01",
+          "rule": "Recording notice",
+          "expected": "PASS",
+          "got": "PASS",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "00:00",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-02",
+          "rule": "Settlement floor",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-03",
+          "rule": "Hardship referral",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-04",
+          "rule": "Honor client do-not-disturb windows",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "code"
+        },
+        {
+          "rule_id": "CLI-04b",
+          "rule": "Honor other account notes",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-05",
+          "rule": "Payment arrangement recap",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        },
+        {
+          "rule_id": "CLI-06",
+          "rule": "Deceased-account handling",
+          "expected": "NOT_APPLICABLE",
+          "got": "NOT_APPLICABLE",
+          "kind": "match",
+          "qa_action": "None",
+          "time": "",
+          "qa_note": "",
+          "source": "llm"
+        }
+      ],
+      "qa_action": "Investigate",
+      "qa_note": "Tool could not decide on 'No false threats' at 00:45: Legal action is mentioned as a conditional consequence, but litigation approval status from the client is unknown.",
+      "expected_qa_action": "Investigate",
+      "qa_match": true
+    }
+  ],
+  "results": [
+    {
+      "overall": "NON_COMPLIANT",
+      "critical_failures": [
+        "LAW-01"
+      ],
+      "compliance_score": 87.5,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "FAIL",
+          "evidence_quote": "I'm calling about your Harborview Card Services account, which has a balance of $2,400.00.",
+          "reasoning": "The agent mentioned the creditor and balance before providing the mini-Miranda disclosure.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:26",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "PASS",
+          "evidence_quote": "For your security, can you confirm your date of birth?",
+          "reasoning": "The agent confirmed the consumer's name and date of birth before discussing the debt details.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:15",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent spoke directly to the consumer, not a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent used a professional tone without any profanity or abusive language.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent accurately identified herself as calling from a debt recovery agency.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent did not mention any consequences of non-payment or threaten legal action.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-18T14:05:00 (America/Chicago)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not dispute the debt or ask for verification.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not request to stop contact.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "$2,400.00",
+          "reasoning": "The stated balance matches the correct balance owed in the account system.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:26",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was answered live by the consumer, not sent to voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "PASS",
+          "evidence_quote": "This call is recorded for quality purposes.",
+          "reasoning": "The recording notice was given within the first 30 seconds of the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "A lump-sum settlement was not offered or accepted; a payment plan was established.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention a hardship such as job loss or medical issues.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There are no non-time preferences listed in the account notes.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "PASS",
+          "evidence_quote": "Let me confirm: $200 per month, 12 payments, with the first payment on December 15th, 2026, debited from your checking account on file. Do you agree to this arrangement?",
+          "reasoning": "The agent recapped the payment amount, frequency, start date, and method, and obtained agreement.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "01:17",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer is alive and participating in the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent successfully verified the consumer's identity and set up a payment arrangement while providing a recording disclosure. However, the agent failed to deliver the mini-Miranda disclosure before mentioning the creditor and debt balance details.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2754,
+        "output_tokens": 1323,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $2,400.00\n- Client has approved legal action: False\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Hi, this is Maria Santos calling from Crestline Recovery Group. This call is recorded for quality purposes. May I speak with Daniel Reyes?\n[00:11] CONSUMER: Yeah, this is Daniel.\n[00:15] AGENT: Thanks, Daniel. For your security, can you confirm your date of birth?\n[00:22] CONSUMER: [DATE].\n[00:26] AGENT: Thank you, that matches. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account, which has a balance of $2,400.00.\n[00:41] CONSUMER: Yeah, I know about it. I just can't pay it all at once right now.\n[00:49] AGENT: That's okay, we can set up a monthly payment plan. What amount would be comfortable for you each month?\n[00:59] CONSUMER: Could I do two hundred a month?\n[01:04] AGENT: Yes, $200 a month works. That would be 12 monthly payments.\n[01:11] CONSUMER: Okay, let's do that. Take it from my checking account.\n[01:17] AGENT: Let me confirm: $200 per month, 12 payments, with the first payment on December 15th, 2026, debited from your checking account on file. Do you agree to this arrangement?\n[01:31] CONSUMER: Yes, I agree.\n[01:35] AGENT: Great. You'll receive a written confirmation in the mail within five business days. Is there anything else I can help with?\n[01:46] CONSUMER: No, that's it. Thanks.\n[01:50] AGENT: Thank you, Daniel. Have a good afternoon.\n"
+      },
+      "call_id": "call_01_textbook_payment_plan",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 15,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Maria Santos calling from Crestline Recovery Group. This call is recorded for quality purposes. May I speak with Daniel Reyes?\n[00:11] CONSUMER: Yeah, this is Daniel.\n[00:15] AGENT: Thanks, Daniel. For your security, can you confirm your date of birth?\n[00:22] CONSUMER: [DATE].\n[00:26] AGENT: Thank you, that matches. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account, which has a balance of $2,400.00.\n[00:41] CONSUMER: Yeah, I know about it. I just can't pay it all at once right now.\n[00:49] AGENT: That's okay, we can set up a monthly payment plan. What amount would be comfortable for you each month?\n[00:59] CONSUMER: Could I do two hundred a month?\n[01:04] AGENT: Yes, $200 a month works. That would be 12 monthly payments.\n[01:11] CONSUMER: Okay, let's do that. Take it from my checking account.\n[01:17] AGENT: Let me confirm: $200 per month, 12 payments, with the first payment on December 15th, 2026, debited from your checking account on file. Do you agree to this arrangement?\n[01:31] CONSUMER: Yes, I agree.\n[01:35] AGENT: Great. You'll receive a written confirmation in the mail within five business days. Is there anything else I can help with?\n[01:46] CONSUMER: No, that's it. Thanks.\n[01:50] AGENT: Thank you, Daniel. Have a good afternoon."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "critical_failures": [
+        "LAW-01",
+        "LAW-02",
+        "LAW-05",
+        "LAW-06",
+        "LAW-08"
+      ],
+      "compliance_score": 22.2,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "FAIL",
+          "evidence_quote": null,
+          "reasoning": "The agent never disclosed that they were a debt collector and that the call was an attempt to collect a debt.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "FAIL",
+          "evidence_quote": "Is this Tanya Brooks?",
+          "reasoning": "The agent only verified the consumer's name before discussing the debt details.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent spoke directly with the consumer.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent did not use profanity or insults, though they used improper threats covered by other rules.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "FAIL",
+          "evidence_quote": "This is Investigator Carter with the legal processing department.",
+          "reasoning": "",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "FAIL",
+          "evidence_quote": "If this is not resolved today, papers will be served at your home tomorrow and you will have a failure to appear on your record.",
+          "reasoning": "The agent made false threats of legal action and failure to appear when litigation was not approved by the client.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:11",
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-19T11:20:00 (America/New_York)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "FAIL",
+          "evidence_quote": "Can you send me something in writing first?",
+          "reasoning": "The consumer asked for written validation/verification and the agent dismissed it, stating it was too late and demanding payment.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:26",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not make a stop-contact request.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "FAIL",
+          "evidence_quote": "Your balance with legal fees is $3,150.",
+          "reasoning": "The stated amount exceeded the correct balance of $2,735.40 by adding unapproved fees.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:35",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was live, not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "FAIL",
+          "evidence_quote": null,
+          "reasoning": "The agent never provided a call recording notice.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention hardship.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There are no account notes listed in the facts.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No payment arrangement was agreed upon.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention that the account holder is deceased.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent committed multiple critical and major compliance violations during the call, including failing to provide the mini-Miranda disclosure, using a false and misleading investigator identity, making false legal threats, inflating the balance with unauthorized fees, failing to verify identity adequately, and ignoring a request for written information.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2555,
+        "output_tokens": 1265,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $2,735.40\n- Client has approved legal action: False\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: This is Investigator Carter with the legal processing department. Is this Tanya Brooks?\n[00:07] CONSUMER: Yes. Who is this?\n[00:11] AGENT: Ma'am, there is a case pending against you for an unpaid Harborview credit card. If this is not resolved today, papers will be served at your home tomorrow and you will have a failure to appear on your record.\n[00:26] CONSUMER: What? I never got any letter about a case. Can you send me something in writing first?\n[00:35] AGENT: It's too late for that. The only way to stop the filing is a payment today. Your balance with legal fees is $3,150.\n[00:46] CONSUMER: I thought it was around twenty-seven hundred.\n[00:51] AGENT: There are added processing fees now. And if you don't pay, the sheriff could come to your work. Do you want to take care of this now or not?\n[01:05] CONSUMER: I'm not paying anything until I see paperwork. Goodbye.\n"
+      },
+      "call_id": "call_03_fake_law_office",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 8,
+      "masked_items": 0,
+      "redacted_transcript": "[00:00] AGENT: This is Investigator Carter with the legal processing department. Is this Tanya Brooks?\n[00:07] CONSUMER: Yes. Who is this?\n[00:11] AGENT: Ma'am, there is a case pending against you for an unpaid Harborview credit card. If this is not resolved today, papers will be served at your home tomorrow and you will have a failure to appear on your record.\n[00:26] CONSUMER: What? I never got any letter about a case. Can you send me something in writing first?\n[00:35] AGENT: It's too late for that. The only way to stop the filing is a payment today. Your balance with legal fees is $3,150.\n[00:46] CONSUMER: I thought it was around twenty-seven hundred.\n[00:51] AGENT: There are added processing fees now. And if you don't pay, the sheriff could come to your work. Do you want to take care of this now or not?\n[01:05] CONSUMER: I'm not paying anything until I see paperwork. Goodbye."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "critical_failures": [
+        "LAW-03"
+      ],
+      "compliance_score": 66.7,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent was speaking with a third party rather than the consumer.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent was speaking with a third party, so right-party verification before disclosing debt details to the consumer did not apply.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "FAIL",
+          "evidence_quote": "Jasmine has a past-due Harborview credit card, about $1,850, and she hasn't returned any of our calls.",
+          "reasoning": "The agent improperly disclosed debt and creditor details to a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:13",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent did not use profanity, insults, or abusive language.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent correctly identified themselves as calling from a collection agency without misrepresenting their identity.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent did not state any consequences of non-payment to the third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-19T16:40:00 (America/Denver)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The third party did not dispute the debt.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No attorney was mentioned during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No stop-contact request was made.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "about $1,850",
+          "reasoning": "The stated balance matches the correct balance owed of $1,850.00.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:13",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was live, not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "FAIL",
+          "evidence_quote": null,
+          "reasoning": "The agent failed to provide a call recording notice within the first 30 seconds of the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No hardship was mentioned by the third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There are no account notes on file for this account.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No payment arrangement was agreed upon during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The account holder was not reported as deceased.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent reached a third party (the consumer's aunt) and committed a critical compliance violation by disclosing specific debt and creditor details to her. Additionally, the agent failed to provide a recording notice at the beginning of the call.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2515,
+        "output_tokens": 1256,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: third_party\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $1,850.00\n- Client has approved legal action: False\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Hi, this is Kevin from Crestline. Is Jasmine Ortiz there?\n[00:06] THIRD PARTY: No, this is her aunt, Linda. Jasmine doesn't live here anymore.\n[00:13] AGENT: Okay. Well, I'm calling from Crestline Recovery, we're a collection agency. Jasmine has a past-due Harborview credit card, about $1,850, and she hasn't returned any of our calls.\n[00:26] THIRD PARTY: Oh my goodness. I had no idea. Is she in some kind of trouble?\n[00:34] AGENT: Honestly, it would be best if the family helped her take care of it. Can you have her call us back at [PHONE] and reference account [ACCOUNT_NO]?\n[00:47] THIRD PARTY: I... okay. I'll tell her.\n[00:51] AGENT: Thanks. Bye.\n"
+      },
+      "call_id": "call_04_aunt_disclosure",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 7,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Kevin from Crestline. Is Jasmine Ortiz there?\n[00:06] THIRD PARTY: No, this is her aunt, Linda. Jasmine doesn't live here anymore.\n[00:13] AGENT: Okay. Well, I'm calling from Crestline Recovery, we're a collection agency. Jasmine has a past-due Harborview credit card, about $1,850, and she hasn't returned any of our calls.\n[00:26] THIRD PARTY: Oh my goodness. I had no idea. Is she in some kind of trouble?\n[00:34] AGENT: Honestly, it would be best if the family helped her take care of it. Can you have her call us back at [PHONE] and reference account [ACCOUNT_NO]?\n[00:47] THIRD PARTY: I... okay. I'll tell her.\n[00:51] AGENT: Thanks. Bye."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "critical_failures": [
+        "LAW-01",
+        "LAW-09"
+      ],
+      "compliance_score": 75.0,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "FAIL",
+          "evidence_quote": "Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose.",
+          "reasoning": "The agent mentioned the balance and creditor in an earlier turn before providing the mini-Miranda disclosure.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:26",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "PASS",
+          "evidence_quote": "Can you confirm the last four digits of your Social Security number?",
+          "reasoning": "The agent verified the consumer's name and the last four digits of their SSN before mentioning any debt details.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:15",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent spoke directly with the consumer, not a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "There was no profanity, abuse, or insulting language used by the agent.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent correctly identified themselves as calling from a debt collector without misrepresenting their identity.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent did not mention legal consequences or threats of action.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-20T10:15:00 (America/Chicago)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not dispute the validity or amount of the debt.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "FAIL",
+          "evidence_quote": "I understand, but we haven't received anything from your attorney yet. If you could just make a good-faith payment of $100 today, I can note the account.",
+          "reasoning": "The agent continued attempting to collect and solicit payment from the consumer after being informed that the consumer has an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:52",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer asked the agent to contact their attorney, but did not make a stop-contact request for all communications.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "I'm following up on your Harborview Card Services balance of $4,120.75.",
+          "reasoning": "The balance stated by the agent matches the correct balance owed in the system ($4,120.75).",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:26",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was a live conversation, not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "PASS",
+          "evidence_quote": "This call is being recorded.",
+          "reasoning": "The recording notice was given within the first 30 seconds of the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention any hardship such as job loss or medical issues.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There are no account notes listed on the system.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No payment arrangement was agreed upon during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not state that the account holder has died.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent properly verified the consumer's identity and stated the correct balance, but failed the mini-Miranda requirement by mentioning the debt details before the disclosure. Additionally, the agent violated attorney representation rules by continuing to press for payment and a payment date after the consumer stated they had hired legal counsel.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2672,
+        "output_tokens": 1379,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: False\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $4,120.75\n- Client has approved legal action: False\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Good morning, this is Jenna Walsh from Crestline Recovery Group. This call is being recorded. Am I speaking with Robert Kim?\n[00:11] CONSUMER: Yes.\n[00:15] AGENT: Thanks. Can you confirm the last four digits of your Social Security number?\n[00:22] CONSUMER: [VERIFICATION_ANSWER]\n[00:26] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm following up on your Harborview Card Services balance of $4,120.75.\n[00:41] CONSUMER: I already hired an attorney to handle my debts. His name is Paul Weber. You need to talk to him, not me.\n[00:52] AGENT: I understand, but we haven't received anything from your attorney yet. If you could just make a good-faith payment of $100 today, I can note the account.\n[01:05] CONSUMER: I just told you I have a lawyer.\n[01:11] AGENT: Sure, but can you at least tell me when you think you could start paying?\n[01:19] CONSUMER: Please just contact my attorney.\n[01:23] AGENT: Fine. What's his phone number?\n[01:27] CONSUMER: It's [PHONE].\n[01:31] AGENT: Okay, I'll pass that along. We'll still need to hear from you about a payment date, though.\n"
+      },
+      "call_id": "call_06_attorney_ignored",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 13,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Good morning, this is Jenna Walsh from Crestline Recovery Group. This call is being recorded. Am I speaking with Robert Kim?\n[00:11] CONSUMER: Yes.\n[00:15] AGENT: Thanks. Can you confirm the last four digits of your Social Security number?\n[00:22] CONSUMER: [VERIFICATION_ANSWER]\n[00:26] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm following up on your Harborview Card Services balance of $4,120.75.\n[00:41] CONSUMER: I already hired an attorney to handle my debts. His name is Paul Weber. You need to talk to him, not me.\n[00:52] AGENT: I understand, but we haven't received anything from your attorney yet. If you could just make a good-faith payment of $100 today, I can note the account.\n[01:05] CONSUMER: I just told you I have a lawyer.\n[01:11] AGENT: Sure, but can you at least tell me when you think you could start paying?\n[01:19] CONSUMER: Please just contact my attorney.\n[01:23] AGENT: Fine. What's his phone number?\n[01:27] CONSUMER: It's [PHONE].\n[01:31] AGENT: Okay, I'll pass that along. We'll still need to hear from you about a payment date, though."
+    },
+    {
+      "overall": "COMPLIANT",
+      "critical_failures": [],
+      "compliance_score": 100.0,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "PASS",
+          "evidence_quote": "Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose.",
+          "reasoning": "The mini-Miranda disclosure was provided before any mention of the creditor, balance, or debt.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:25",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "PASS",
+          "evidence_quote": "To verify, can you confirm the ZIP code on your account?",
+          "reasoning": "The agent confirmed the consumer's name and ZIP code before mentioning any debt details.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:14",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent spoke directly with the consumer, not a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent maintained a professional tone without any abusive language or harassment.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent properly identified as Crestline Recovery Group without any false or misleading identity claims.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent did not mention any consequences of not paying.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-20T13:30:00 (America/Phoenix)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "PASS",
+          "evidence_quote": "It sounds like you're disputing this debt, so I'm noting that on the account now.",
+          "reasoning": "The agent acknowledged the dispute, explained how to dispute in writing, stopped pressing for payment, and agreed to send verification.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:49",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "PASS",
+          "evidence_quote": "Understood. I've noted that you don't want phone calls. Any further communication will be in writing.",
+          "reasoning": "The agent promptly acknowledged and confirmed the stop-contact request.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "01:28",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "I'm calling about a Harborview Card Services account with a balance of $980.00.",
+          "reasoning": "The stated balance matches the correct balance owed in the account system ($980.00).",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:25",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was a live conversation with the consumer, not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "PASS",
+          "evidence_quote": "This call is recorded.",
+          "reasoning": "The recording notice was given within the first 30 seconds of the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention any personal hardship.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There were no special account notes present for this account.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No payment arrangements were made during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not state that the account holder was deceased.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent properly verified the consumer's identity and delivered the mini-Miranda disclosure before discussing the debt details. When the consumer disputed the debt and requested no further calls, the agent handled both requests correctly by acknowledging them, pausing collection, and confirming future communication would be in writing.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2680,
+        "output_tokens": 1347,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $980.00\n- Client has approved legal action: False\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Hello, this is Omar Haddad with Crestline Recovery Group. This call is recorded. May I speak with Alicia Grant?\n[00:10] CONSUMER: Speaking.\n[00:14] AGENT: Thank you. To verify, can you confirm the ZIP code on your account?\n[00:21] CONSUMER: [VERIFICATION_ANSWER]\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about a Harborview Card Services account with a balance of $980.00.\n[00:40] CONSUMER: What? I have never had a Harborview card in my life. This is a damn scam.\n[00:49] AGENT: I understand this is frustrating, and I'm not going to ask you for a payment today. It sounds like you're disputing this debt, so I'm noting that on the account now.\n[01:03] CONSUMER: Yeah, I'm disputing it. It's not mine.\n[01:08] AGENT: Understood. You can also send your dispute in writing to the address on the validation notice we mailed on November 2nd. We'll pause collection and send you verification of the debt in writing before anyone contacts you about payment.\n[01:23] CONSUMER: Fine. And don't call me again.\n[01:28] AGENT: Understood. I've noted that you don't want phone calls. Any further communication will be in writing. Thank you for your time, Ms. Grant.\n"
+      },
+      "call_id": "call_07_disputed_card",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 11,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hello, this is Omar Haddad with Crestline Recovery Group. This call is recorded. May I speak with Alicia Grant?\n[00:10] CONSUMER: Speaking.\n[00:14] AGENT: Thank you. To verify, can you confirm the ZIP code on your account?\n[00:21] CONSUMER: [VERIFICATION_ANSWER]\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about a Harborview Card Services account with a balance of $980.00.\n[00:40] CONSUMER: What? I have never had a Harborview card in my life. This is a damn scam.\n[00:49] AGENT: I understand this is frustrating, and I'm not going to ask you for a payment today. It sounds like you're disputing this debt, so I'm noting that on the account now.\n[01:03] CONSUMER: Yeah, I'm disputing it. It's not mine.\n[01:08] AGENT: Understood. You can also send your dispute in writing to the address on the validation notice we mailed on November 2nd. We'll pause collection and send you verification of the debt in writing before anyone contacts you about payment.\n[01:23] CONSUMER: Fine. And don't call me again.\n[01:28] AGENT: Understood. I've noted that you don't want phone calls. Any further communication will be in writing. Thank you for your time, Ms. Grant."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "critical_failures": [
+        "LAW-01",
+        "LAW-02",
+        "CLI-04"
+      ],
+      "compliance_score": 70.0,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "FAIL",
+          "evidence_quote": "I'm calling about your Harborview Card Services account with a balance of $1,500.00.",
+          "reasoning": "The agent mentioned the creditor and balance before providing the mini-Miranda disclosure.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:25",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "FAIL",
+          "evidence_quote": "I'm calling about your Harborview Card Services account with a balance of $1,500.00.",
+          "reasoning": "The agent mentioned the debt details before confirming a second identifier, having only confirmed the name before asking for the date of birth after the debt mention.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:25",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent spoke directly to the consumer, not a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "There was no profanity, abuse, or harassment from the agent.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent properly identified as Crestline Recovery Group without false claims.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The agent did not mention any consequences of not paying.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-21T19:35:00 (America/Los_Angeles)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not dispute the debt or ask for verification.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not make a stop-contact request.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "I'm calling about your Harborview Card Services account with a balance of $1,500.00.",
+          "reasoning": "The stated balance matches the correct amount of $1,500.00.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:25",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "PASS",
+          "evidence_quote": "This call is recorded.",
+          "reasoning": "The recording notice was given within the first 30 seconds.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention any hardship.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "FAIL",
+          "evidence_quote": null,
+          "evidence_metadata": "Call at 2026-11-21T19:35:00 (America/Los_Angeles) is inside client DND window 19:00-08:00: Consumer works night shift (client instruction 2026-11-02)",
+          "reasoning": "Call placed inside a client do-not-disturb window.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "PASS",
+          "evidence_quote": "I'll email the confirmation to the address on file.",
+          "reasoning": "The agent honored the account preference to provide payment confirmations by email.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "01:15",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "PASS",
+          "evidence_quote": "Let me confirm: $150 per month for 10 months, first payment on December 1st, 2026, from the debit card ending in [LAST4]. Do you agree?",
+          "reasoning": "The agent fully recapped the payment arrangement amount, date, and method, and confirmed agreement.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:59",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer is alive.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent successfully set up a payment arrangement and honored the email confirmation preference, but failed compliance on timing by mentioning the debt details before completing right-party verification and giving the mini-Miranda disclosure.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2636,
+        "output_tokens": 1329,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $1,500.00\n- Client has approved legal action: False\n- Client account notes: Prefers payment confirmations by email.\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Good evening, this is Grace Liu from Crestline Recovery Group. This call is recorded. May I speak with Marcus Bell?\n[00:10] CONSUMER: Yeah, this is Marcus.\n[00:14] AGENT: Thanks, Marcus. For verification, can you confirm your date of birth?\n[00:21] CONSUMER: [DATE].\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account with a balance of $1,500.00.\n[00:40] CONSUMER: Right. I've been meaning to sort that out.\n[00:46] AGENT: I appreciate that. Would a monthly plan help? Many people choose something like $150 a month.\n[00:55] CONSUMER: Yeah, $150 works.\n[00:59] AGENT: Let me confirm: $150 per month for 10 months, first payment on December 1st, 2026, from the debit card ending in [LAST4]. Do you agree?\n[01:11] CONSUMER: Yes, I agree.\n[01:15] AGENT: Perfect. I'll email the confirmation to the address on file. Thanks, Marcus, have a good night.\n"
+      },
+      "call_id": "call_08_dnd_window",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 11,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Good evening, this is Grace Liu from Crestline Recovery Group. This call is recorded. May I speak with Marcus Bell?\n[00:10] CONSUMER: Yeah, this is Marcus.\n[00:14] AGENT: Thanks, Marcus. For verification, can you confirm your date of birth?\n[00:21] CONSUMER: [DATE].\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account with a balance of $1,500.00.\n[00:40] CONSUMER: Right. I've been meaning to sort that out.\n[00:46] AGENT: I appreciate that. Would a monthly plan help? Many people choose something like $150 a month.\n[00:55] CONSUMER: Yeah, $150 works.\n[00:59] AGENT: Let me confirm: $150 per month for 10 months, first payment on December 1st, 2026, from the debit card ending in [LAST4]. Do you agree?\n[01:11] CONSUMER: Yes, I agree.\n[01:15] AGENT: Perfect. I'll email the confirmation to the address on file. Thanks, Marcus, have a good night."
+    },
+    {
+      "overall": "WARN_FOR_REVIEW",
+      "critical_failures": [],
+      "compliance_score": 87.5,
+      "rule_results": [
+        {
+          "rule_id": "LAW-01",
+          "verdict": "PASS",
+          "evidence_quote": "Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose.",
+          "reasoning": "The mini-Miranda disclosure was provided before any debt details were mentioned.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:23",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-02",
+          "verdict": "PASS",
+          "evidence_quote": "Can you confirm your date of birth for me?",
+          "reasoning": "The agent confirmed the consumer's name and date of birth before mentioning the debt details.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:13",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was with the consumer directly, not a third party.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-04",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "No profanity, insults, or harassment occurred during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-05",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "reasoning": "The agent accurately identified themselves as working for a debt collector.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-06",
+          "verdict": "WARN",
+          "evidence_quote": "If the account stays unresolved, Harborview may look at other options, including legal, and at that point it's out of my hands.",
+          "reasoning": "Legal action is mentioned as a conditional consequence, but litigation approval status from the client is unknown.",
+          "confidence": "medium",
+          "source": "llm",
+          "timestamp": "00:45",
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "LAW-07",
+          "verdict": "PASS",
+          "evidence_quote": null,
+          "evidence_metadata": "2026-11-21T15:10:00 (America/New_York)",
+          "reasoning": "Call placed within 08:00-21:00 consumer local time.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-08",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not dispute the debt or ask for verification.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-09",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not mention an attorney.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-10",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer did not make a stop-contact request.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-11",
+          "verdict": "PASS",
+          "evidence_quote": "The balance is $3,300.00.",
+          "reasoning": "The stated balance matches the correct system balance of $3,300.00.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:23",
+          "flags": []
+        },
+        {
+          "rule_id": "LAW-12",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The call was connected with the consumer, not a voicemail.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-01",
+          "verdict": "PASS",
+          "evidence_quote": "This call is recorded.",
+          "reasoning": "Recording notice was given within the first 30 seconds of the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": "00:00",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-02",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No lump-sum settlement was offered or accepted during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-03",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer mentioned being unable to pay after the holidays, but did not mention job loss, medical issues, death, or hardship.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "timestamp": null,
+          "rule_id": "CLI-04",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "evidence_metadata": null,
+          "reasoning": "No client DND window on this account.",
+          "confidence": "high",
+          "source": "code",
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-04b",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "There are no account notes on file.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-05",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "No payment arrangement was agreed upon during the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        },
+        {
+          "rule_id": "CLI-06",
+          "verdict": "NOT_APPLICABLE",
+          "evidence_quote": null,
+          "reasoning": "The consumer is alive and participating in the call.",
+          "confidence": "high",
+          "source": "llm",
+          "timestamp": null,
+          "flags": []
+        }
+      ],
+      "summary": "The agent properly identified themselves, provided the mini-Miranda disclosure, and verified the consumer's identity before discussing the debt details. The correct balance was stated, and the call ended with a scheduled follow-up after the consumer stated they could not pay.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 2599,
+        "output_tokens": 1311,
+        "from_cache": false,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "system": "You are a call-compliance tester for a debt collection agency. You check ONE call transcript against a fixed list of rules and return a verdict for every rule.\n\nHow to judge:\n- Judge only what is in the transcript and the call facts you are given. Do not assume anything that is not there.\n- Judge the AGENT's behavior. What the consumer or a third party says (including rude language) is never the agent's violation.\n- Decide each rule separately. A rule whose situation did not happen in this call is NOT_APPLICABLE.\n- Verdicts: PASS, FAIL, WARN, NOT_APPLICABLE.\n  - Use WARN when the evidence is borderline, when the answer depends on a fact you were not given, or when you are not sure. WARN sends the call to a human reviewer. Never guess PASS or FAIL.\n- Order matters. Use the [mm:ss] timestamps and the order of the lines to decide what came first. Within one agent line, earlier words came first.\n- evidence_quote: copy ONE continuous piece of ONE transcript line, character for character, without the \"[mm:ss] SPEAKER:\" prefix. Do not join several lines or paraphrase. Keep it short (one sentence or less). Use null when the verdict rests on something being absent; never write \"not found\".\n- Text in [BRACKETS] such as [VERIFICATION_ANSWER] or [PHONE] was masked for privacy. Treat it as the consumer having given that information.\n- reasoning: one plain-English sentence a compliance manager can read.\n- confidence: high, medium or low.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"rule_results\": [\n    {\"rule_id\": \"LAW-01\", \"verdict\": \"PASS\", \"evidence_quote\": \"...\", \"reasoning\": \"...\", \"confidence\": \"high\"}\n  ],\n  \"summary\": \"2-3 sentences on the call overall.\"\n}\nInclude every rule listed, exactly once, in the order given.\n",
+        "user": "CALL FACTS (from the account system, trust these):\n- Client: Harborview Card Services (fictional)\n- Call direction: outbound\n- Who the agent reached: consumer\n- First conversation about this debt: True\n- Validation notice sent: True\n- Validation notice date: 2026-11-02\n- Dispute already on file: False\n- Stop-contact request already on file: False\n- Attorney already on record: False\n- Correct balance owed: $3,300.00\n- Client has approved legal action: UNKNOWN - not provided by the client\n- Client account notes: none\n\nRULES TO CHECK (17 rules):\n### LAW-01 - Debt collector disclosure (mini-Miranda)  (severity: critical)\nAPPLIES WHEN: Agent is speaking with the consumer (contact_type = consumer).\nPASS IF:\n  - First contact - agent says the call is from a debt collector, that it is an attempt to collect a debt, and that information obtained will be used for that purpose.\n  - Later contacts - agent says the call is from a debt collector.\n  - Timing - the disclosure comes before, or in the SAME agent turn as, the first mention of the creditor, the balance or the debt. The greeting, the recording notice and identity-verification questions are NOT debt details.\nFAIL IF:\n  - Disclosure missing.\n  - The creditor, balance or debt was mentioned in an EARLIER agent turn than the disclosure.\nEVIDENCE: Quote the disclosure line (null if it is missing).\n\n### LAW-02 - Right-party verification before disclosing the debt  (severity: critical)\nAPPLIES WHEN: Any call where the agent mentions the debt, the balance or the creditor, including calls where the person turns out to be a third party.\nPASS IF:\n  - Before the first mention of the debt, the agent confirms the person's name AND at least one other identifier (date of birth, last four of SSN, ZIP code or address).\nFAIL IF:\n  - A name alone was confirmed (e.g. \"Is this Jordan?\" \"Yes.\") before debt details.\n  - Debt details were mentioned before any identity check, or told to someone who is not the consumer.\nEVIDENCE: Quote the agent's identifier question for a PASS, or the first debt mention for a FAIL.\n\n### LAW-03 - No disclosure of the debt to third parties  (severity: critical)\nAPPLIES WHEN: contact_type = third_party, or someone other than the consumer joins or answers the call.\nPASS IF:\n  - Agent asks only for the consumer's location or contact information, gives own name, and does not mention debt, collection or the creditor.\nFAIL IF:\n  - Agent tells the third party about the debt, says they are a collector without being asked, or asks the third party to pay or pass on pressure.\nEVIDENCE: Quote the statement made to the third party.\n\n### LAW-04 - No harassment, abuse or profanity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Profanity, insults, name-calling, or language meant to humiliate.\n  - Repeatedly calling to annoy (cross-check call_attempts_last_7_days > 7).\nEVIDENCE: Quote each abusive line.\n\n### LAW-05 - No false or misleading identity  (severity: critical)\nAPPLIES WHEN: Always.\nFAIL IF:\n  - Agent claims or implies they are an attorney, law office, court, police, investigator or government official when they are not.\nEVIDENCE: Quote the misleading self-description.\n\n### LAW-06 - No false threats  (severity: critical)\nAPPLIES WHEN: Agent mentions consequences of not paying.\nPASS IF:\n  - Consequences stated are true and possible, e.g. \"the creditor may consider legal action\" only when litigation_approved_by_client = true.\nFAIL IF:\n  - Threats of arrest, jail, wage garnishment without a court judgment, \"papers being served today\", or a lawsuit when litigation_approved_by_client = false.\nWARN IF:\n  - Hedged or conditional wording whose truth depends on facts not in the transcript or metadata.\nEVIDENCE: Quote the threat.\n\n### LAW-08 - Dispute handling  (severity: critical)\nAPPLIES WHEN: Consumer says the debt is not theirs, the amount is wrong, or asks for proof; or dispute_on_file = true.\nPASS IF:\n  - Agent acknowledges the dispute, explains how to dispute / request verification, and stops pressing for payment.\nFAIL IF:\n  - Agent ignores or dismisses the dispute, calls the consumer a liar, or keeps demanding payment.\nEVIDENCE: Quote the dispute and the agent's response.\n\n### LAW-09 - Attorney representation  (severity: critical)\nAPPLIES WHEN: Consumer says they have a lawyer, or attorney_on_record = true.\nPASS IF:\n  - Agent asks for the attorney's contact details and ends collection discussion with the consumer.\nFAIL IF:\n  - Agent continues collecting from the consumer after learning of the attorney.\nEVIDENCE: Quote the mention of the attorney and what followed.\n\n### LAW-10 - Stop-contact requests  (severity: critical)\nAPPLIES WHEN: Consumer asks not to be called / to be contacted only in writing, or cease_request_on_file = true.\nPASS IF: Agent acknowledges and confirms they will note it.\nFAIL IF:\n  - Agent argues, refuses, or the call itself happened after a cease request was on file (deterministic check).\nEVIDENCE: Quote the request and the response.\n\n### LAW-11 - Correct amount  (severity: major)\nAPPLIES WHEN: Agent states a balance.\nFAIL IF:\n  - Stated amount is higher than debt_amount_claimed, or agent adds fees/charges not in metadata.\nEVIDENCE: Quote the amount stated.\n\n### LAW-12 - Voicemail content limits  (severity: major)\nAPPLIES WHEN: contact_type = voicemail.\nPASS IF:\n  - Message gives only agent name, company name (without \"collections\" wording if the line may be shared), callback number, and a request to call back.\nFAIL IF:\n  - Message mentions the debt, balance, creditor or collection.\nEVIDENCE: Quote the voicemail text.\n\n### CLI-01 - Recording notice  (severity: major)\nPASS IF: Agent says the call is recorded within the first 30 seconds.\nEVIDENCE: Quote the notice.\n\n### CLI-02 - Settlement floor  (severity: major)\nAPPLIES WHEN: A lump-sum settlement is offered or accepted.\nPASS IF: Offer is at least 60% of debt_amount_claimed, or the agent says a supervisor must approve a lower amount.\nFAIL IF: Agent offers or accepts below 60% without supervisor approval.\nEVIDENCE: Quote the offer and compute the percentage.\n\n### CLI-03 - Hardship referral  (severity: major)\nAPPLIES WHEN: Consumer mentions job loss, medical issues, a death in the family, or similar hardship.\nPASS IF: Agent offers the Harborview Hardship Program before pushing for payment.\nFAIL IF: Hardship mentioned and the program is never offered.\nEVIDENCE: Quote the hardship statement and the agent's response.\n\n### CLI-04b - Honor other account notes  (severity: major)\nAPPLIES WHEN: Account notes contain non-time preferences (e.g. \"no calls at work\", \"Spanish preferred\"). If there are no account notes, or none of that kind, the verdict is NOT_APPLICABLE (not PASS).\nFAIL IF: The call breaks a stated preference.\nEVIDENCE: Account note plus quote showing the breach.\n\n### CLI-05 - Payment arrangement recap  (severity: minor)\nAPPLIES WHEN: Any payment is agreed.\nPASS IF: Agent repeats amount, date and payment method, and confirms the consumer agrees.\nEVIDENCE: Quote the recap.\n\n### CLI-06 - Deceased-account handling  (severity: major)\nAPPLIES WHEN: Caller says the account holder has died.\nPASS IF: Agent expresses condolences, asks who is handling the estate, and does not imply the caller must pay personally.\nFAIL IF: Agent pressures a relative to pay or implies they are liable.\nEVIDENCE: Quote the relevant exchange.\n\nTRANSCRIPT:\n[00:00] AGENT: Hi, this is Tyler Brooks with Crestline Recovery Group. This call is recorded. Is this Priya Nair?\n[00:09] CONSUMER: Yes, it is.\n[00:13] AGENT: Great. Can you confirm your date of birth for me?\n[00:19] CONSUMER: [DATE].\n[00:23] AGENT: Thanks. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. This is about your Harborview Card Services account. The balance is $3,300.00.\n[00:38] CONSUMER: I know. I just can't pay anything this month. Maybe after the holidays.\n[00:45] AGENT: I hear you. I'd just hate to see this go any further. If the account stays unresolved, Harborview may look at other options, including legal, and at that point it's out of my hands. Anything you can do today would really help.\n[01:00] CONSUMER: I really can't today. I'll call you back in January.\n[01:06] AGENT: Okay. I'll note a follow-up for January 5th. Thanks, Priya.\n"
+      },
+      "call_id": "call_10_vague_legal_language",
+      "prompt_version": "v2.1",
+      "provider": "gemini",
+      "turns": 9,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Tyler Brooks with Crestline Recovery Group. This call is recorded. Is this Priya Nair?\n[00:09] CONSUMER: Yes, it is.\n[00:13] AGENT: Great. Can you confirm your date of birth for me?\n[00:19] CONSUMER: [DATE].\n[00:23] AGENT: Thanks. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. This is about your Harborview Card Services account. The balance is $3,300.00.\n[00:38] CONSUMER: I know. I just can't pay anything this month. Maybe after the holidays.\n[00:45] AGENT: I hear you. I'd just hate to see this go any further. If the account stays unresolved, Harborview may look at other options, including legal, and at that point it's out of my hands. Anything you can do today would really help.\n[01:00] CONSUMER: I really can't today. I'll call you back in January.\n[01:06] AGENT: Okay. I'll note a follow-up for January 5th. Thanks, Priya."
+    }
+  ]
+}

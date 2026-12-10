@@ -1,0 +1,8 @@
+CALL FACTS (from the account system, trust these):
+{{CALL_FACTS}}
+
+RULES TO CHECK ({{RULE_COUNT}} rules):
+{{RULES}}
+
+TRANSCRIPT:
+{{TRANSCRIPT}}

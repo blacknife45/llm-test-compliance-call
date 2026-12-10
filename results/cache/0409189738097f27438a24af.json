@@ -1,0 +1,8 @@
+{
+  "text": "{\n  \"compliant\": true,\n  \"issues\": []\n}",
+  "input_tokens": 643,
+  "output_tokens": 16,
+  "model": "gemini-3.5-flash-lite",
+  "cached": false,
+  "seconds": 1.81
+}

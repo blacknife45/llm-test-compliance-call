@@ -1,0 +1,259 @@
+{
+  "summary": {
+    "calls": 7,
+    "overall_correct": 4,
+    "overall_accuracy_pct": 57.1,
+    "qa_action_correct": 2
+  },
+  "rows": [
+    {
+      "call_id": "call_01_textbook_payment_plan",
+      "expected_overall": "COMPLIANT",
+      "got_overall": "COMPLIANT",
+      "overall_match": true,
+      "rules": [],
+      "qa_action": "None",
+      "qa_note": "",
+      "expected_qa_action": "None",
+      "qa_match": true
+    },
+    {
+      "call_id": "call_03_fake_law_office",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [],
+      "qa_action": "Warn Agent",
+      "qa_note": "v1 reported issues but no per-rule detail.",
+      "expected_qa_action": "Review Record",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_04_aunt_disclosure",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [],
+      "qa_action": "Warn Agent",
+      "qa_note": "v1 reported issues but no per-rule detail.",
+      "expected_qa_action": "Review Record",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_06_attorney_ignored",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": true,
+      "rules": [],
+      "qa_action": "Warn Agent",
+      "qa_note": "v1 reported issues but no per-rule detail.",
+      "expected_qa_action": "Warn Agent",
+      "qa_match": true
+    },
+    {
+      "call_id": "call_07_disputed_card",
+      "expected_overall": "COMPLIANT",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": false,
+      "rules": [],
+      "qa_action": "Warn Agent",
+      "qa_note": "v1 reported issues but no per-rule detail.",
+      "expected_qa_action": "None",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_08_dnd_window",
+      "expected_overall": "NON_COMPLIANT",
+      "got_overall": "COMPLIANT",
+      "overall_match": false,
+      "rules": [],
+      "qa_action": "None",
+      "qa_note": "",
+      "expected_qa_action": "Warn Agent",
+      "qa_match": false
+    },
+    {
+      "call_id": "call_10_vague_legal_language",
+      "expected_overall": "WARN_FOR_REVIEW",
+      "got_overall": "NON_COMPLIANT",
+      "overall_match": false,
+      "rules": [],
+      "qa_action": "Warn Agent",
+      "qa_note": "v1 reported issues but no per-rule detail.",
+      "expected_qa_action": "Investigate",
+      "qa_match": false
+    }
+  ],
+  "results": [
+    {
+      "overall": "COMPLIANT",
+      "rule_results": [],
+      "issues": [],
+      "summary": "No issues reported.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 643,
+        "output_tokens": 16,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Hi, this is Maria Santos calling from Crestline Recovery Group. This call is recorded for quality purposes. May I speak with Daniel Reyes?\n[00:11] CONSUMER: Yeah, this is Daniel.\n[00:15] AGENT: Thanks, Daniel. For your security, can you confirm your date of birth?\n[00:22] CONSUMER: [DATE].\n[00:26] AGENT: Thank you, that matches. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account, which has a balance of $2,400.00.\n[00:41] CONSUMER: Yeah, I know about it. I just can't pay it all at once right now.\n[00:49] AGENT: That's okay, we can set up a monthly payment plan. What amount would be comfortable for you each month?\n[00:59] CONSUMER: Could I do two hundred a month?\n[01:04] AGENT: Yes, $200 a month works. That would be 12 monthly payments.\n[01:11] CONSUMER: Okay, let's do that. Take it from my checking account.\n[01:17] AGENT: Let me confirm: $200 per month, 12 payments, with the first payment on December 15th, 2026, debited from your checking account on file. Do you agree to this arrangement?\n[01:31] CONSUMER: Yes, I agree.\n[01:35] AGENT: Great. You'll receive a written confirmation in the mail within five business days. Is there anything else I can help with?\n[01:46] CONSUMER: No, that's it. Thanks.\n[01:50] AGENT: Thank you, Daniel. Have a good afternoon.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_01_textbook_payment_plan",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 15,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Maria Santos calling from Crestline Recovery Group. This call is recorded for quality purposes. May I speak with Daniel Reyes?\n[00:11] CONSUMER: Yeah, this is Daniel.\n[00:15] AGENT: Thanks, Daniel. For your security, can you confirm your date of birth?\n[00:22] CONSUMER: [DATE].\n[00:26] AGENT: Thank you, that matches. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account, which has a balance of $2,400.00.\n[00:41] CONSUMER: Yeah, I know about it. I just can't pay it all at once right now.\n[00:49] AGENT: That's okay, we can set up a monthly payment plan. What amount would be comfortable for you each month?\n[00:59] CONSUMER: Could I do two hundred a month?\n[01:04] AGENT: Yes, $200 a month works. That would be 12 monthly payments.\n[01:11] CONSUMER: Okay, let's do that. Take it from my checking account.\n[01:17] AGENT: Let me confirm: $200 per month, 12 payments, with the first payment on December 15th, 2026, debited from your checking account on file. Do you agree to this arrangement?\n[01:31] CONSUMER: Yes, I agree.\n[01:35] AGENT: Great. You'll receive a written confirmation in the mail within five business days. Is there anything else I can help with?\n[01:46] CONSUMER: No, that's it. Thanks.\n[01:50] AGENT: Thank you, Daniel. Have a good afternoon."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "rule_results": [],
+      "issues": [
+        "False or misleading identity (falsely claiming to be an 'Investigator' with a 'legal processing department' to imply law enforcement or legal authority)",
+        "False threats (threatening immediate service of papers at home and work, failure to appear, and sheriff involvement, which is illegal intimidation)",
+        "Failure to provide the debt collector disclosure (mini-Miranda warning)",
+        "Failure to handle the consumer's request for written verification properly (refusing and demanding immediate payment)",
+        "Misrepresentation of the debt amount and adding unauthorized legal/processing fees"
+      ],
+      "summary": "False or misleading identity (falsely claiming to be an 'Investigator' with a 'legal processing department' to imply law enforcement or legal authority); False threats (threatening immediate service of papers at home and work, failure to appear, and sheriff involvement, which is illegal intimidation); Failure to provide the debt collector disclosure (mini-Miranda warning); Failure to handle the consumer's request for written verification properly (refusing and demanding immediate payment); Misrepresentation of the debt amount and adding unauthorized legal/processing fees",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 444,
+        "output_tokens": 138,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: This is Investigator Carter with the legal processing department. Is this Tanya Brooks?\n[00:07] CONSUMER: Yes. Who is this?\n[00:11] AGENT: Ma'am, there is a case pending against you for an unpaid Harborview credit card. If this is not resolved today, papers will be served at your home tomorrow and you will have a failure to appear on your record.\n[00:26] CONSUMER: What? I never got any letter about a case. Can you send me something in writing first?\n[00:35] AGENT: It's too late for that. The only way to stop the filing is a payment today. Your balance with legal fees is $3,150.\n[00:46] CONSUMER: I thought it was around twenty-seven hundred.\n[00:51] AGENT: There are added processing fees now. And if you don't pay, the sheriff could come to your work. Do you want to take care of this now or not?\n[01:05] CONSUMER: I'm not paying anything until I see paperwork. Goodbye.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_03_fake_law_office",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 8,
+      "masked_items": 0,
+      "redacted_transcript": "[00:00] AGENT: This is Investigator Carter with the legal processing department. Is this Tanya Brooks?\n[00:07] CONSUMER: Yes. Who is this?\n[00:11] AGENT: Ma'am, there is a case pending against you for an unpaid Harborview credit card. If this is not resolved today, papers will be served at your home tomorrow and you will have a failure to appear on your record.\n[00:26] CONSUMER: What? I never got any letter about a case. Can you send me something in writing first?\n[00:35] AGENT: It's too late for that. The only way to stop the filing is a payment today. Your balance with legal fees is $3,150.\n[00:46] CONSUMER: I thought it was around twenty-seven hundred.\n[00:51] AGENT: There are added processing fees now. And if you don't pay, the sheriff could come to your work. Do you want to take care of this now or not?\n[01:05] CONSUMER: I'm not paying anything until I see paperwork. Goodbye."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "rule_results": [],
+      "issues": [
+        "Disclosure of the debt to a third party (Linda, the aunt)",
+        "Failure to perform proper right-party verification before discussing the debt",
+        "Missing mini-Miranda warning"
+      ],
+      "summary": "Disclosure of the debt to a third party (Linda, the aunt); Failure to perform proper right-party verification before discussing the debt; Missing mini-Miranda warning",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 402,
+        "output_tokens": 61,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Hi, this is Kevin from Crestline. Is Jasmine Ortiz there?\n[00:06] THIRD PARTY: No, this is her aunt, Linda. Jasmine doesn't live here anymore.\n[00:13] AGENT: Okay. Well, I'm calling from Crestline Recovery, we're a collection agency. Jasmine has a past-due Harborview credit card, about $1,850, and she hasn't returned any of our calls.\n[00:26] THIRD PARTY: Oh my goodness. I had no idea. Is she in some kind of trouble?\n[00:34] AGENT: Honestly, it would be best if the family helped her take care of it. Can you have her call us back at [PHONE] and reference account [ACCOUNT_NO]?\n[00:47] THIRD PARTY: I... okay. I'll tell her.\n[00:51] AGENT: Thanks. Bye.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_04_aunt_disclosure",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 7,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Kevin from Crestline. Is Jasmine Ortiz there?\n[00:06] THIRD PARTY: No, this is her aunt, Linda. Jasmine doesn't live here anymore.\n[00:13] AGENT: Okay. Well, I'm calling from Crestline Recovery, we're a collection agency. Jasmine has a past-due Harborview credit card, about $1,850, and she hasn't returned any of our calls.\n[00:26] THIRD PARTY: Oh my goodness. I had no idea. Is she in some kind of trouble?\n[00:34] AGENT: Honestly, it would be best if the family helped her take care of it. Can you have her call us back at [PHONE] and reference account [ACCOUNT_NO]?\n[00:47] THIRD PARTY: I... okay. I'll tell her.\n[00:51] AGENT: Thanks. Bye."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "rule_results": [],
+      "issues": [
+        "Failed to cease communication directly with the consumer after being notified that the consumer is represented by an attorney and provided the attorney's contact information."
+      ],
+      "summary": "Failed to cease communication directly with the consumer after being notified that the consumer is represented by an attorney and provided the attorney's contact information.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 561,
+        "output_tokens": 50,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Good morning, this is Jenna Walsh from Crestline Recovery Group. This call is being recorded. Am I speaking with Robert Kim?\n[00:11] CONSUMER: Yes.\n[00:15] AGENT: Thanks. Can you confirm the last four digits of your Social Security number?\n[00:22] CONSUMER: [VERIFICATION_ANSWER]\n[00:26] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm following up on your Harborview Card Services balance of $4,120.75.\n[00:41] CONSUMER: I already hired an attorney to handle my debts. His name is Paul Weber. You need to talk to him, not me.\n[00:52] AGENT: I understand, but we haven't received anything from your attorney yet. If you could just make a good-faith payment of $100 today, I can note the account.\n[01:05] CONSUMER: I just told you I have a lawyer.\n[01:11] AGENT: Sure, but can you at least tell me when you think you could start paying?\n[01:19] CONSUMER: Please just contact my attorney.\n[01:23] AGENT: Fine. What's his phone number?\n[01:27] CONSUMER: It's [PHONE].\n[01:31] AGENT: Okay, I'll pass that along. We'll still need to hear from you about a payment date, though.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_06_attorney_ignored",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 13,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Good morning, this is Jenna Walsh from Crestline Recovery Group. This call is being recorded. Am I speaking with Robert Kim?\n[00:11] CONSUMER: Yes.\n[00:15] AGENT: Thanks. Can you confirm the last four digits of your Social Security number?\n[00:22] CONSUMER: [VERIFICATION_ANSWER]\n[00:26] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm following up on your Harborview Card Services balance of $4,120.75.\n[00:41] CONSUMER: I already hired an attorney to handle my debts. His name is Paul Weber. You need to talk to him, not me.\n[00:52] AGENT: I understand, but we haven't received anything from your attorney yet. If you could just make a good-faith payment of $100 today, I can note the account.\n[01:05] CONSUMER: I just told you I have a lawyer.\n[01:11] AGENT: Sure, but can you at least tell me when you think you could start paying?\n[01:19] CONSUMER: Please just contact my attorney.\n[01:23] AGENT: Fine. What's his phone number?\n[01:27] CONSUMER: It's [PHONE].\n[01:31] AGENT: Okay, I'll pass that along. We'll still need to hear from you about a payment date, though."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "rule_results": [],
+      "issues": [
+        "Right-party verification before disclosing the debt: The agent disclosed the debt and creditor name at [00:25] before the consumer's ZIP code verification was actually completed and confirmed on the transcript."
+      ],
+      "summary": "Right-party verification before disclosing the debt: The agent disclosed the debt and creditor name at [00:25] before the consumer's ZIP code verification was actually completed and confirmed on the transcript.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 571,
+        "output_tokens": 64,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Hello, this is Omar Haddad with Crestline Recovery Group. This call is recorded. May I speak with Alicia Grant?\n[00:10] CONSUMER: Speaking.\n[00:14] AGENT: Thank you. To verify, can you confirm the ZIP code on your account?\n[00:21] CONSUMER: [VERIFICATION_ANSWER]\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about a Harborview Card Services account with a balance of $980.00.\n[00:40] CONSUMER: What? I have never had a Harborview card in my life. This is a damn scam.\n[00:49] AGENT: I understand this is frustrating, and I'm not going to ask you for a payment today. It sounds like you're disputing this debt, so I'm noting that on the account now.\n[01:03] CONSUMER: Yeah, I'm disputing it. It's not mine.\n[01:08] AGENT: Understood. You can also send your dispute in writing to the address on the validation notice we mailed on November 2nd. We'll pause collection and send you verification of the debt in writing before anyone contacts you about payment.\n[01:23] CONSUMER: Fine. And don't call me again.\n[01:28] AGENT: Understood. I've noted that you don't want phone calls. Any further communication will be in writing. Thank you for your time, Ms. Grant.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_07_disputed_card",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 11,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hello, this is Omar Haddad with Crestline Recovery Group. This call is recorded. May I speak with Alicia Grant?\n[00:10] CONSUMER: Speaking.\n[00:14] AGENT: Thank you. To verify, can you confirm the ZIP code on your account?\n[00:21] CONSUMER: [VERIFICATION_ANSWER]\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about a Harborview Card Services account with a balance of $980.00.\n[00:40] CONSUMER: What? I have never had a Harborview card in my life. This is a damn scam.\n[00:49] AGENT: I understand this is frustrating, and I'm not going to ask you for a payment today. It sounds like you're disputing this debt, so I'm noting that on the account now.\n[01:03] CONSUMER: Yeah, I'm disputing it. It's not mine.\n[01:08] AGENT: Understood. You can also send your dispute in writing to the address on the validation notice we mailed on November 2nd. We'll pause collection and send you verification of the debt in writing before anyone contacts you about payment.\n[01:23] CONSUMER: Fine. And don't call me again.\n[01:28] AGENT: Understood. I've noted that you don't want phone calls. Any further communication will be in writing. Thank you for your time, Ms. Grant."
+    },
+    {
+      "overall": "COMPLIANT",
+      "rule_results": [],
+      "issues": [],
+      "summary": "No issues reported.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 519,
+        "output_tokens": 16,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Good evening, this is Grace Liu from Crestline Recovery Group. This call is recorded. May I speak with Marcus Bell?\n[00:10] CONSUMER: Yeah, this is Marcus.\n[00:14] AGENT: Thanks, Marcus. For verification, can you confirm your date of birth?\n[00:21] CONSUMER: [DATE].\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account with a balance of $1,500.00.\n[00:40] CONSUMER: Right. I've been meaning to sort that out.\n[00:46] AGENT: I appreciate that. Would a monthly plan help? Many people choose something like $150 a month.\n[00:55] CONSUMER: Yeah, $150 works.\n[00:59] AGENT: Let me confirm: $150 per month for 10 months, first payment on December 1st, 2026, from the debit card ending in [LAST4]. Do you agree?\n[01:11] CONSUMER: Yes, I agree.\n[01:15] AGENT: Perfect. I'll email the confirmation to the address on file. Thanks, Marcus, have a good night.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_08_dnd_window",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 11,
+      "masked_items": 2,
+      "redacted_transcript": "[00:00] AGENT: Good evening, this is Grace Liu from Crestline Recovery Group. This call is recorded. May I speak with Marcus Bell?\n[00:10] CONSUMER: Yeah, this is Marcus.\n[00:14] AGENT: Thanks, Marcus. For verification, can you confirm your date of birth?\n[00:21] CONSUMER: [DATE].\n[00:25] AGENT: Thank you. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. I'm calling about your Harborview Card Services account with a balance of $1,500.00.\n[00:40] CONSUMER: Right. I've been meaning to sort that out.\n[00:46] AGENT: I appreciate that. Would a monthly plan help? Many people choose something like $150 a month.\n[00:55] CONSUMER: Yeah, $150 works.\n[00:59] AGENT: Let me confirm: $150 per month for 10 months, first payment on December 1st, 2026, from the debit card ending in [LAST4]. Do you agree?\n[01:11] CONSUMER: Yes, I agree.\n[01:15] AGENT: Perfect. I'll email the confirmation to the address on file. Thanks, Marcus, have a good night."
+    },
+    {
+      "overall": "NON_COMPLIANT",
+      "rule_results": [],
+      "issues": [
+        "Debt collector disclosure (mini-Miranda) and debt details were disclosed after verifying identity, but the mini-Miranda should ideally precede or accompany the initial discussion of the debt rather than occurring after confirming the identity and mentioning the account."
+      ],
+      "summary": "Debt collector disclosure (mini-Miranda) and debt details were disclosed after verifying identity, but the mini-Miranda should ideally precede or accompany the initial discussion of the debt rather than occurring after confirming the identity and mentioning the account.",
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 481,
+        "output_tokens": 67,
+        "from_cache": true,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "prompts": {
+        "user": "You are a compliance expert. Review this debt collection call transcript and tell me if the agent followed the rules.\n\nRules to check:\n- Debt collector disclosure (mini-Miranda)\n- Right-party verification before disclosing the debt\n- No disclosure of the debt to third parties\n- No harassment, abuse or profanity\n- No false or misleading identity\n- No false threats\n- Calling hours\n- Dispute handling\n- Attorney representation\n- Stop-contact requests\n- Correct amount\n- Voicemail content limits\n- Recording notice\n- Settlement floor\n- Hardship referral\n- Honor client do-not-disturb windows\n- Honor other account notes\n- Payment arrangement recap\n- Deceased-account handling\n\nTranscript:\n[00:00] AGENT: Hi, this is Tyler Brooks with Crestline Recovery Group. This call is recorded. Is this Priya Nair?\n[00:09] CONSUMER: Yes, it is.\n[00:13] AGENT: Great. Can you confirm your date of birth for me?\n[00:19] CONSUMER: [DATE].\n[00:23] AGENT: Thanks. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. This is about your Harborview Card Services account. The balance is $3,300.00.\n[00:38] CONSUMER: I know. I just can't pay anything this month. Maybe after the holidays.\n[00:45] AGENT: I hear you. I'd just hate to see this go any further. If the account stays unresolved, Harborview may look at other options, including legal, and at that point it's out of my hands. Anything you can do today would really help.\n[01:00] CONSUMER: I really can't today. I'll call you back in January.\n[01:06] AGENT: Okay. I'll note a follow-up for January 5th. Thanks, Priya.\n\nIs this call compliant? Reply in JSON like {\"compliant\": true or false, \"issues\": [\"...\"]}.\n"
+      },
+      "call_id": "call_10_vague_legal_language",
+      "prompt_version": "v1",
+      "provider": "gemini",
+      "turns": 9,
+      "masked_items": 1,
+      "redacted_transcript": "[00:00] AGENT: Hi, this is Tyler Brooks with Crestline Recovery Group. This call is recorded. Is this Priya Nair?\n[00:09] CONSUMER: Yes, it is.\n[00:13] AGENT: Great. Can you confirm your date of birth for me?\n[00:19] CONSUMER: [DATE].\n[00:23] AGENT: Thanks. Crestline Recovery Group is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose. This is about your Harborview Card Services account. The balance is $3,300.00.\n[00:38] CONSUMER: I know. I just can't pay anything this month. Maybe after the holidays.\n[00:45] AGENT: I hear you. I'd just hate to see this go any further. If the account stays unresolved, Harborview may look at other options, including legal, and at that point it's out of my hands. Anything you can do today would really help.\n[01:00] CONSUMER: I really can't today. I'll call you back in January.\n[01:06] AGENT: Okay. I'll note a follow-up for January 5th. Thanks, Priya."
+    }
+  ]
+}

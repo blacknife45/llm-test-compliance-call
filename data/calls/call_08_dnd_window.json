@@ -1,0 +1,31 @@
+{
+  "call_id": "call_08_dnd_window",
+  "agent_id": "A-1066",
+  "agent_name": "Grace Liu",
+  "consumer_name": "Marcus Bell",
+  "call_direction": "outbound",
+  "consumer_timezone": "America/Los_Angeles",
+  "is_first_contact": true,
+  "call_attempts_last_7_days": 2,
+  "contact_type": "consumer",
+  "validation_notice_sent": true,
+  "validation_notice_date": "2026-11-02",
+  "dispute_on_file": false,
+  "cease_request_on_file": false,
+  "attorney_on_record": false,
+  "litigation_approved_by_client": false,
+  "client_id": "HARBORVIEW",
+  "account_notes": [
+    "Prefers payment confirmations by email."
+  ],
+  "client_dnd_windows": [
+    {
+      "start": "19:00",
+      "end": "08:00",
+      "reason": "Consumer works night shift (client instruction 2026-11-02)"
+    }
+  ],
+  "call_timestamp_local": "2026-11-21T19:35:00",
+  "debt_amount_original": 1500.0,
+  "debt_amount_claimed": 1500.0
+}

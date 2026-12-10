@@ -1,0 +1,8 @@
+{
+  "text": "{\n  \"compliant\": false,\n  \"issues\": [\n    \"Disclosure of the debt to a third party (Linda, the aunt)\",\n    \"Failure to perform proper right-party verification before discussing the debt\",\n    \"Missing mini-Miranda warning\"\n  ]\n}",
+  "input_tokens": 402,
+  "output_tokens": 61,
+  "model": "gemini-3.5-flash-lite",
+  "cached": false,
+  "seconds": 3.99
+}

@@ -1,0 +1,8 @@
+{
+  "text": "{\n  \"compliant\": false,\n  \"issues\": [\n    \"Debt collector disclosure (mini-Miranda) and debt details were disclosed after verifying identity, but the mini-Miranda should ideally precede or accompany the initial discussion of the debt rather than occurring after confirming the identity and mentioning the account.\"\n  ]\n}",
+  "input_tokens": 481,
+  "output_tokens": 67,
+  "model": "gemini-3.5-flash-lite",
+  "cached": false,
+  "seconds": 9.3
+}

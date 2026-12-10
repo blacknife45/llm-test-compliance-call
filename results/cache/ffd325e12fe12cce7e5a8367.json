@@ -1,0 +1,8 @@
+{
+  "text": "{\n  \"compliant\": false,\n  \"issues\": [\n    \"Right-party verification before disclosing the debt: The agent disclosed the debt and creditor name at [00:25] before the consumer's ZIP code verification was actually completed and confirmed on the transcript.\"\n  ]\n}",
+  "input_tokens": 571,
+  "output_tokens": 64,
+  "model": "gemini-3.5-flash-lite",
+  "cached": false,
+  "seconds": 0.84
+}
